@@ -30,7 +30,9 @@ export class PimPage {
     constructor(page: Page) {
         this.page = page;
 
-        this.pimMenuLink = page.getByRole('link', { name: 'PIM' });
+        this.pimMenuLink = page
+            .getByRole('navigation', { name: 'Sidepanel' })
+            .getByRole('link', { name: 'PIM', exact: true });
         this.addEmployeeTab = page.getByRole('link', { name: 'Add Employee' });
         this.employeeListTab = page.getByRole('link', { name: 'Employee List' });
 

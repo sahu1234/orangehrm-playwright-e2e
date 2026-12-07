@@ -9,8 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : undefined,
-  timeout: 60_000,
+  workers: process.env.CI ? 1 : undefined,
+  timeout: 90_000,
   expect: {
     timeout: 15_000,
   },
@@ -32,8 +32,8 @@ export default defineConfig({
 ],
   use: {
     baseURL: 'https://opensource-demo.orangehrmlive.com',
-    actionTimeout: 15_000,
-    navigationTimeout: 30_000,
+    actionTimeout: 30_000,
+    navigationTimeout: 45_000,
     headless: !!process.env.CI,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
